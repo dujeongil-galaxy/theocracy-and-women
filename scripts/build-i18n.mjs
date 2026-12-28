@@ -23,6 +23,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(__dirname, '..');
 export const I18N_DIR = path.join(REPO, 'assets', 'i18n');
+/** 9 语友链片段（由 scripts/regen-friendlinks.mjs 从根站真源生成，禁止手工编辑）。 */
+export const FRIENDLINKS_DIR = path.join(REPO, 'assets', 'friendlinks');
+/** 模板中的友链占位：注入时在其后追加友链块，占位本身保留，便于剥离后与纯渲染逐字一致。 */
+export const FRIENDLINKS_SLOT = '<!-- i18n:friendlinks:slot -->';
 export const BASE = 'https://dujeongil-galaxy.github.io/theocracy-and-women/';
 
 /** 9 个语种的完整登记表。dir 为空表示根目录（中文）。 */
@@ -177,7 +181,26 @@ export function stripInjected(html) {
   return html
     .replace(/<!-- i18n:head:start -->[\s\S]*?<!-- i18n:head:end -->\n?/g, '')
     .replace(/<!-- i18n:rtl:start -->[\s\S]*?<!-- i18n:rtl:end -->\n?/g, '')
-    .replace(/<!-- i18n:langbar:start -->[\s\S]*?<!-- i18n:langbar:end -->\n?/g, '');
+    .replace(/<!-- i18n:langbar:start -->[\s\S]*?<!-- i18n:langbar:end -->\n?/g, '')
+    .replace(/<!-- i18n:friendlinks:start -->[\s\S]*?<!-- i18n:friendlinks:end -->\n?/g, '')
+    // 友链占位注释本身：模板与旧版页面（无占位）比对时一并剔除
+    .replace(/<!-- i18n:friendlinks:slot -->\n?/g, '')
+    // 兜底：未经 i18n 包裹的裸友链块（历史同步产物）
+    .replace(/<!-- FLN-CARDS:START -->[\s\S]*?<!-- FLN-CARDS:END -->\n?/g, '');
+}
+
+/** 读取某语种的友链片段内容（不含 i18n:friendlinks 包裹）。 */
+function friendlinksInner(lang) {
+  const file = path.join(FRIENDLINKS_DIR, `${lang.code}.html`);
+  if (!fs.existsSync(file)) {
+    throw new Error(`[${lang.code}] 缺少友链片段 ${file}，请先运行 node scripts/regen-friendlinks.mjs`);
+  }
+  return fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trimEnd();
+}
+
+/** 某语种的友链注入块（含 i18n:friendlinks 包裹，可被 stripInjected 剥离）。 */
+export function friendlinksBlock(lang) {
+  return ['<!-- i18n:friendlinks:start -->', friendlinksInner(lang), '<!-- i18n:friendlinks:end -->'].join('\n');
 }
 
 /**
@@ -236,6 +259,11 @@ export function renderPage(lang, table, template, opts = {}) {
     const blocks = [headBlock(lang), rtlBlock(lang)].filter(Boolean).join('\n');
     html = html.replace(canon, `${canon}\n${blocks}`);
     html = html.replace('<body>', `<body>\n${langBarBlock(lang)}`);
+    // 友链块：接在模板占位之后（占位保留，剥离注入块后仍可逐字还原）
+    if (!html.includes(FRIENDLINKS_SLOT)) {
+      throw new Error(`模板缺少友链占位 ${FRIENDLINKS_SLOT}`);
+    }
+    html = html.replace(FRIENDLINKS_SLOT, `${FRIENDLINKS_SLOT}\n${friendlinksBlock(lang)}`);
   }
 
   const leftover = html.match(/@@i18n:k\d{4}@@/g);

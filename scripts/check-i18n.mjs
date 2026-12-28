@@ -118,14 +118,40 @@ function illegalChar(lang, ch) {
 /** 允许在 RTL 页面中出现的专名（均为 ASCII，列在此处便于后续扩展与审计）。 */
 const RTL_PROPER_NOUNS = ['Doubao', 'UN Women', 'SIGAR', 'amnesty.org', 'Index on Censorship', 'My name is not bibi', 'Scroll.in', 'Bibi'];
 
+/** 页面中的友链注入块（优先取 i18n 包裹版；兼容历史未经包裹的裸 FLN-CARDS 块）。 */
+const FL_BLOCK_RE = /<!-- i18n:friendlinks:start -->[\s\S]*?<!-- i18n:friendlinks:end -->/;
+const FL_LEGACY_RE = /<!-- FLN-CARDS:START -->[\s\S]*?<!-- FLN-CARDS:END -->/;
+
+function friendlinksBlockOf(html) {
+  const m = FL_BLOCK_RE.exec(html);
+  if (m) return m[0];
+  const legacy = FL_LEGACY_RE.exec(html);
+  return legacy ? legacy[0] : '';
+}
+
+/** 统计 CJK 字符数量（不剥离任何内容，供友链块等非正文区域做可观测量）。 */
+function cjkCount(s) {
+  let n = 0;
+  for (const ch of s) {
+    const cp = ch.codePointAt(0);
+    if (inRanges(cp, IDEOGRAPH) || inRanges(cp, KANA) || inRanges(cp, HANGUL)) n += 1;
+  }
+  return n;
+}
+
 /**
  * 页面级 CJK 残留检测：先剥离专名、HTML 注释与 CSS 注释（注释不渲染，不计为残留），
  * 再统计汉/假名/谚文字符。返回命中的字符数组。
+ *
+ * 友链注入块整体剔除：块内分类导航与标题由真源 9 语字典翻译，站点名/描述属第三方专名
+ * 原文（不要求翻译），其 CJK 数量由 rec.fl_cjk 单独登记，不参与正文纯度判定。
  */
 function cjkResidue(html) {
   let s = html
     // 语言切换器内各语言用本族文字自报名（中文／日本語／한국어），属设计如此，不计残留
     .replace(/<!-- i18n:langbar:start -->[\s\S]*?<!-- i18n:langbar:end -->/g, '')
+    .replace(/<!-- i18n:friendlinks:start -->[\s\S]*?<!-- i18n:friendlinks:end -->/g, '')
+    .replace(/<!-- FLN-CARDS:START -->[\s\S]*?<!-- FLN-CARDS:END -->/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\/\*[\s\S]*?\*\//g, '');
   for (const tok of RTL_PROPER_NOUNS) s = s.split(tok).join('');
@@ -245,7 +271,7 @@ function main() {
     // HEAD 中的 index.html 是构建产物，含 head/langbar/rtl 等 i18n 注入块；
     // 比对前先剥离注入块，只保留「纯模板 + 文本表」部分，再逐字比对。
     const original = stripInjected(headHtml);
-    const rebuilt = renderPage(LANGS[0], zhTable, template, { inject: false }).html;
+    const rebuilt = stripInjected(renderPage(LANGS[0], zhTable, template, { inject: false }).html);
     if (rebuilt !== original) {
       let i = 0;
       while (i < Math.min(rebuilt.length, original.length) && rebuilt[i] === original[i]) i += 1;
@@ -280,9 +306,24 @@ function main() {
 
     // 注入隔离
     const stripped = stripInjected(html);
-    const pure = renderPage(lang, table, template, { inject: false }).html;
+    const pure = stripInjected(renderPage(lang, table, template, { inject: false }).html);
     if (stripped !== pure) fail('page.injection-isolation', tag('剥除注入块后与纯渲染结果不一致'));
     rec.injection_isolation = stripped === pure;
+
+    // 友链注入块（由根站真源生成，见 scripts/regen-friendlinks.mjs）
+    const flBlock = friendlinksBlockOf(html);
+    if (!flBlock) fail('page.friendlinks', tag('缺少友链注入块 <!-- i18n:friendlinks:start/end -->'));
+    if (!/<!-- FLN-CARDS:START -->/.test(flBlock) || !/<!-- FLN-CARDS:END -->/.test(flBlock)) {
+      fail('page.friendlinks', tag('友链块缺少 FLN-CARDS 标记'));
+    }
+    const flCards = (flBlock.match(/class="fl-card"/g) || []).length;
+    if (flCards < 1) fail('page.friendlinks', tag(`友链块内 fl-card 数量 ${flCards}，期望 ≥ 1`));
+    const flInner = flBlock
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<style[\s\S]*?<\/style>/g, '');
+    rec.fl_card = flCards;
+    // 块内站点名/描述为第三方专名原文，不要求翻译：仅登记，不计失败
+    rec.fl_cjk = cjkCount(flInner);
 
     // 结构
     for (const must of ['<!doctype html>', '<html ', '<head>', '</head>', '<body>', '</body>', '</html>']) {
