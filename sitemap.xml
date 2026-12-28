@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+
     <image:image>
       <image:loc>https://dujeongil-galaxy.github.io/theocracy-and-women/assets/hero-afghanistan.jpg</image:loc>
       <image:title>阿富汗街头，四名身穿蓝色罩袍的女性坐在面包店前</image:title>
@@ -14,5 +26,133 @@
       <image:loc>https://dujeongil-galaxy.github.io/theocracy-and-women/assets/iran-women-protest.jpg</image:loc>
       <image:title>声援伊朗女性抗议的人群，高举「女性、生命、自由」标语</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/en/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/fa/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/ps/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/prs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/ja/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/ko/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/ru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+  </url>
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/fr/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/theocracy-and-women/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fa/"/>
+    <xhtml:link rel="alternate" hreflang="ps" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ps/"/>
+    <xhtml:link rel="alternate" hreflang="prs" href="https://dujeongil-galaxy.github.io/theocracy-and-women/prs/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dujeongil-galaxy.github.io/theocracy-and-women/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dujeongil-galaxy.github.io/theocracy-and-women/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/theocracy-and-women/"/>
   </url>
 </urlset>

@@ -24,16 +24,53 @@
 
 ```
 theocracy-and-women/
-├── index.html                       # 单页站点（正文与源文件逐字一致）
+├── index.html                       # 中文版（正文与源文件逐字一致）
+├── en/ fa/ fr/ ja/ ko/ prs/ ps/ ru/  # 8 种外语版（结构同中文版）
 ├── assets/
 │   ├── hero-afghanistan.jpg         # 首屏主图（原内嵌 base64 提取）
-│   └── iran-women-protest.jpg       # 伊朗章节配图（原内嵌 base64 提取）
+│   ├── iran-women-protest.jpg       # 伊朗章节配图（原内嵌 base64 提取）
+│   └── i18n/
+│       ├── template.html            # 唯一模板：中文文本被替换为 @@i18n:kNNNN@@ 占位符
+│       ├── zh.json                  # 中文文本表（177 条，可逐字还原原页面）
+│       ├── en.json                  # 英文文本表
+│       ├── fa.json                  # 波斯语文本表（RTL）
+│       ├── fr.json                  # 法语文本表
+│       ├── ja.json                  # 日文文本表
+│       ├── ko.json                  # 韩文文本表
+│       ├── prs.json                 # 达里语文本表（RTL）
+│       ├── ps.json                  # 普什图语文本表（RTL）
+│       └── ru.json                  # 俄语文本表
+├── scripts/
+│   ├── extract-i18n.mjs             # 从 index.html 抽取模板与中文文本表，并做往返一致性校验
+│   ├── build-i18n.mjs               # 按语种渲染页面并注入语言切换器与 hreflang / canonical / og
+│   └── check-i18n.mjs               # 本地校验：结构、纯度、红字、外链、图片、SEO
 ├── README.md
 ├── LICENSE                          # MIT + No Claude 附加条款
 ├── sitemap.xml
 ├── robots.txt
 └── .gitignore
 ```
+
+## 多语言（i18n）
+
+页面以 `assets/i18n/template.html` 为唯一模板，配合各语种文本表 `assets/i18n/<lang>.json` 生成。所有正文、标题、章节、表格、来源清单、复制按钮文案、`meta description` 与 Open Graph 字段均来自文本表，事实内容、观点表述、9 处红字标注、VPN 链接与全部新闻源外链逐条保留。
+
+```bash
+# 重新抽取模板与中文文本表（仅在中文原页面变更时需要）
+node scripts/extract-i18n.mjs
+
+# 构建指定语种（不传参数时构建当前已翻译的语种）
+node scripts/build-i18n.mjs
+
+# 本地校验（全部通过时输出 "ok": true）
+node scripts/check-i18n.mjs
+```
+
+语言与目录对应关系：`/`（中文，hreflang `zh-Hans`）、`/en/`、`/fa/`、`/ps/`、`/prs/`（达里语，hreflang `fa-AF`）、`/ja/`、`/ko/`、`/ru/`、`/fr/`。每页顶部有 9 语言切换器，`<head>` 内写全 9 条 `hreflang` 与 `x-default`，`canonical` / `og:url` 指向自身语言地址。
+
+当前已翻译并构建全部 9 种语言：中文、English、فارسی（波斯语）、پښتو（普什图语）、دری（达里语）、日本語、한국어、Русский（俄语）、Français（法语）。`sitemap.xml` 收录 9 个语言 URL，每条附全部语种的 `hreflang` 备用链接与 `x-default`。
+
+三种 RTL 语种（`fa` / `ps` / `prs`）的页面 `<html>` 同时带 `lang` 与 `dir="rtl"`，由 `scripts/build-i18n.mjs` 注入 `<!-- i18n:rtl:start -->` 包裹的专用样式：整体文字方向与标题对齐翻转为从右到左、引用边线移到右侧、列表缩进与时间线镜像；同时用 `direction: ltr; unicode-bidi: isolate` 隔离来源外链、网址、代码/数字与语言切换器，避免链接和数字被双向算法镜像。该样式块只对 `rtl: true` 的语种注入，LTR 页面（中文、English、日本語、한국어、Русский、Français）不受影响。
 
 ## 内容与改动说明
 
