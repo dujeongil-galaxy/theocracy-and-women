@@ -241,7 +241,10 @@ function main() {
 
   // 2. 中文还原性：与 git HEAD 中的原始 index.html 逐字比对
   try {
-    const original = execFileSync('git', ['show', 'HEAD:index.html'], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const headHtml = execFileSync('git', ['show', 'HEAD:index.html'], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    // HEAD 中的 index.html 是构建产物，含 head/langbar/rtl 等 i18n 注入块；
+    // 比对前先剥离注入块，只保留「纯模板 + 文本表」部分，再逐字比对。
+    const original = stripInjected(headHtml);
     const rebuilt = renderPage(LANGS[0], zhTable, template, { inject: false }).html;
     if (rebuilt !== original) {
       let i = 0;
