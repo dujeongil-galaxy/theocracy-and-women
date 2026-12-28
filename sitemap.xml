@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dujeongil-galaxy.github.io/theocracy-and-women/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dujeongil-galaxy.github.io/theocracy-and-women/assets/hero-afghanistan.jpg</image:loc>
+      <image:title>阿富汗街头，四名身穿蓝色罩袍的女性坐在面包店前</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dujeongil-galaxy.github.io/theocracy-and-women/assets/iran-women-protest.jpg</image:loc>
+      <image:title>声援伊朗女性抗议的人群，高举「女性、生命、自由」标语</image:title>
+    </image:image>
+  </url>
+</urlset>
