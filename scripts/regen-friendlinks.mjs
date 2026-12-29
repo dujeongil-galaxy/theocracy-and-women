@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
- * 从根站友链真源重新生成 9 语友链片段（assets/friendlinks/<lang>.html）。
+ * 从根站友链真源重新生成 9 语友链片段（assets/friendlinks/<lang>.frag）。
+ *
+ * 片段扩展名用 .frag 而非 .html：根站分发脚本 sync-friendlinks.mjs 会遍历子站
+ * 所有 .html 候选文件并注入友链块，片段若为 .html 会被误判为待同步页面而覆盖成语种错误的文案。
  *
  * 真源只有一个：<根站>/friendlinks.json 的 i18nProfiles["theocracy-and-women"].dict。
  * 本脚本不自行维护任何文案，只调用根站 scripts/gen-friendlinks.mjs 的 renderFullBlock 渲染。
@@ -73,7 +76,7 @@ for (const lang of LANGS) {
     lang: lang.code,
   });
   const text = html.replace(/\r\n/g, '\n') + '\n';
-  const file = path.join(OUT_DIR, `${lang.code}.html`);
+  const file = path.join(OUT_DIR, `${lang.code}.frag`);
   const prev = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
   const same = prev === text;
   if (!same && !CHECK_ONLY) {

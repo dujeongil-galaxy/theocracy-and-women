@@ -191,7 +191,7 @@ export function stripInjected(html) {
 
 /** 读取某语种的友链片段内容（不含 i18n:friendlinks 包裹）。 */
 function friendlinksInner(lang) {
-  const file = path.join(FRIENDLINKS_DIR, `${lang.code}.html`);
+  const file = path.join(FRIENDLINKS_DIR, `${lang.code}.frag`);
   if (!fs.existsSync(file)) {
     throw new Error(`[${lang.code}] 缺少友链片段 ${file}，请先运行 node scripts/regen-friendlinks.mjs`);
   }
